@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10241c">
+  <title>Dragozoid Games</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #10241c;
+      color: #f5f7e9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 100%, #385b32 0, transparent 52%),
+        radial-gradient(ellipse at 15% 15%, #274a3b 0, transparent 45%),
+        #10241c;
+    }
+
+    main {
+      position: relative;
+      isolation: isolate;
+      width: min(90%, 850px);
+      padding: 5rem 1rem;
+      text-align: center;
+    }
+
+    .orbit {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      width: min(72vw, 430px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(201, 224, 159, .27);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 80px rgba(173, 206, 132, .12), inset 0 0 80px rgba(173, 206, 132, .08);
+    }
+
+    .orbit::before, .orbit::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border: 1px solid rgba(201, 224, 159, .16);
+      border-radius: 50%;
+      animation: orbit 18s linear infinite;
+    }
+
+    .orbit::before { transform: rotateX(68deg) rotate(25deg); }
+    .orbit::after { animation-direction: reverse; animation-duration: 24s; }
+
+    .eyebrow {
+      margin: 0 0 1.5rem;
+      color: #d3e6b2;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+      animation: arrive 1.2s ease-out both;
+    }
+
+    h1 span { color: #c3df9e; }
+
+    .spark {
+      display: block;
+      width: .55rem;
+      height: .55rem;
+      margin: 2rem auto 0;
+      background: #d3e6b2;
+      transform: rotate(45deg);
+      box-shadow: 0 0 24px #a5cd83;
+      animation: glow 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes orbit {
+      from { transform: rotateX(68deg) rotate(0deg); }
+      to { transform: rotateX(68deg) rotate(360deg); }
+    }
+
+    @keyframes glow {
+      from { opacity: .55; }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="orbit" aria-hidden="true"></div>
+    <p class="eyebrow">A new adventure awaits</p>
+    <h1>Let the <span>dragozoid games</span> begin</h1>
+    <span class="spark" aria-hidden="true"></span>
+  </main>
+</body>
+</html>
